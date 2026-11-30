@@ -1,0 +1,173 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public enum BattleState
+{
+    PlayerTurn,
+    EnemyTurn,
+    Victory,
+    Defeat
+}
+
+public class BattleManager : MonoBehaviour
+{
+    [SerializeField] private GridManager gridManager;
+    [SerializeField] private DeckManager deckManager;
+    [SerializeField] private Entity playerEntity;
+    [SerializeField] private List<Enemy> enemies = new List<Enemy>();
+
+    [SerializeField] private int maxEnergy = 4;
+    [SerializeField] private int cardsDrawnPerTurn = 5;
+
+    public BattleState State { get; private set; }
+    public Entity Player => playerEntity;
+    public int CurrentEnergy { get; private set; }
+    public bool HasFreeMove { get; private set; }
+
+    private void Start(){
+        if (playerEntity != null && enemies.Count > 0){
+            StartBattle();
+        }
+    }
+
+    public void StartBattle(){
+        playerEntity.OnEntityDied += HandleEntityDied;
+
+        foreach (Enemy enemy in enemies){
+            enemy.OnEntityDied += HandleEntityDied;
+        }
+
+        StartPlayerTurn();
+    }
+
+    public void StartPlayerTurn(){
+        if (State == BattleState.Victory || State == BattleState.Defeat) return;
+
+        State = BattleState.PlayerTurn;
+        playerEntity.ResetShield();
+        CurrentEnergy = maxEnergy;
+        HasFreeMove = true;
+
+        deckManager.DrawCards(cardsDrawnPerTurn);
+    }
+
+    public bool CanMoveTo(Vector2Int targetPos){
+        if (State != BattleState.PlayerTurn) return false;
+        if (!HasFreeMove && CurrentEnergy < 1) return false;
+        if (gridManager.GetManhattanDistance(playerEntity.GridPos, targetPos) != 1) return false;
+
+        Tile tile = gridManager.GetTile(targetPos);
+        return tile != null && !tile.isOccupied;
+    }
+
+    public bool TryMovePlayer(Vector2Int targetPos){
+        if (!CanMoveTo(targetPos)) return false;
+
+        if (HasFreeMove){
+            HasFreeMove = false;
+        }
+        else{
+            CurrentEnergy--;
+        }
+        playerEntity.PlaceAt(targetPos);
+        return true;
+    }
+
+    public bool CanPlayCardOnTile(CardInstance card, Vector2Int targetPos){
+        if (State != BattleState.PlayerTurn || card == null) return false;
+        if (CurrentEnergy < card.Cost) return false;
+
+        Tile tile = gridManager.GetTile(targetPos);
+        if (tile == null) return false;
+
+        if (card.TargetType == CardTargetType.Self){
+            return targetPos == playerEntity.GridPos;
+        }
+
+        int dist = gridManager.GetManhattanDistance(playerEntity.GridPos, targetPos);
+        return dist <= card.Range && tile.isOccupied && tile.occupant.Faction == EntityFaction.Enemy;
+    }
+
+    public bool TryPlayCard(CardInstance card, Vector2Int targetPos){
+        if (!CanPlayCardOnTile(card, targetPos)) return false;
+
+        CurrentEnergy -= card.Cost;
+
+        ResolveCardEffect(card, targetPos);
+        deckManager.DiscardCard(card);
+        return true;
+    }
+
+    private void ResolveCardEffect(CardInstance card, Vector2Int targetPos){
+        Entity targetUnit = gridManager.GetTile(targetPos).occupant;
+
+        switch (card.EffectType){
+            case CardEffectType.Strike:
+                targetUnit.TakeDamage(card.Value);
+                break;
+
+            case CardEffectType.Defend:
+                playerEntity.AddShield(card.Value);
+                break;
+
+            case CardEffectType.Shove:
+                targetUnit.TakeDamage(card.Value);
+                if (!targetUnit.IsDead){
+                    Vector2Int pushDir = GetCardinalStep(playerEntity.GridPos, targetUnit.GridPos);
+                    targetUnit.PlaceAt(targetUnit.GridPos + pushDir);
+                }
+                break;
+        }
+    }
+
+    private Vector2Int GetCardinalStep(Vector2Int from, Vector2Int to){
+        Vector2Int diff = to - from;
+        if (Mathf.Abs(diff.x) >= Mathf.Abs(diff.y)){
+            return new Vector2Int(diff.x > 0 ? 1 : -1, 0);
+        }
+        return new Vector2Int(0, diff.y > 0 ? 1 : -1);
+    }
+
+    public void EndPlayerTurn(){
+        if (State != BattleState.PlayerTurn) return;
+
+        deckManager.DiscardHand();
+        StartCoroutine(EnemyTurnRoutine());
+    }
+
+    private IEnumerator EnemyTurnRoutine(){
+        State = BattleState.EnemyTurn;
+
+        yield return new WaitForSeconds(0.3f);
+
+        for (int i = enemies.Count - 1; i >= 0; i--){
+            Enemy enemy = enemies[i];
+            if (enemy == null || enemy.IsDead) continue;
+
+            enemy.ResetShield();
+            enemy.ExecuteTurn(playerEntity, gridManager);
+
+            yield return new WaitForSeconds(0.4f);
+
+            if (State == BattleState.Defeat) yield break;
+        }
+
+        StartPlayerTurn();
+    }
+
+    private void HandleEntityDied(Entity deadUnit){
+        deadUnit.gameObject.SetActive(false);
+        if (deadUnit == playerEntity){
+            State = BattleState.Defeat;
+            return;
+        }
+
+        if (deadUnit is Enemy enemy){
+            enemies.Remove(enemy);
+            if (enemies.Count == 0){
+                State = BattleState.Victory;
+            }
+        }
+    }
+}

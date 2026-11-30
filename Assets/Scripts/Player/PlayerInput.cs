@@ -1,0 +1,106 @@
+using UnityEngine;
+
+public class PlayerInput : MonoBehaviour
+{
+    [SerializeField] private Camera mainCamera;
+    [SerializeField] private GridManager gridManager;
+    [SerializeField] private BattleManager battleManager;
+    [SerializeField] private DeckManager deckManager;
+
+    public CardInstance SelectedCard { get; private set; }
+
+    private void Awake(){
+        if (mainCamera == null){
+            mainCamera = Camera.main;
+        }
+    }
+
+    private void Update(){
+        if (battleManager.State != BattleState.PlayerTurn){
+            gridManager.ClearAllColor();
+            return;
+        }
+
+        HandleDebugHotkeys();
+        HandleGridHoverAndClick();
+    }
+
+    public void SelectCard(CardInstance card){
+        if (battleManager.State != BattleState.PlayerTurn) return;
+
+        SelectedCard = (SelectedCard == card) ? null : card;
+    }
+
+    public void ClearSelection(){
+        if (SelectedCard == null) return;
+
+        SelectedCard = null;
+    }
+
+    private void HandleDebugHotkeys(){
+        for (int i = 0; i < 5; i++){
+            if (Input.GetKeyDown(KeyCode.Alpha1 + i) && i < deckManager.Hand.Count){
+                SelectCard(deckManager.Hand[i]);
+                Debug.Log($"Selected: {SelectedCard?.Title ?? "None"} (Cost: {SelectedCard?.Cost})");
+            }
+        }
+
+        if (Input.GetMouseButtonDown(1) || Input.GetKeyDown(KeyCode.Escape)){
+            ClearSelection();
+        }
+
+        if (Input.GetKeyDown(KeyCode.Space)){
+            ClearSelection();
+            battleManager.EndPlayerTurn();
+        }
+    }
+
+    private void HandleGridHoverAndClick(){
+        Vector2 mouseWorldPos = mainCamera.ScreenToWorldPoint(Input.mousePosition);
+        RaycastHit2D hit = Physics2D.Raycast(mouseWorldPos, Vector2.zero);
+        Tile hoveredTile = hit.collider != null ? hit.collider.GetComponent<Tile>() : null;
+
+        RefreshHighlights(hoveredTile);
+
+        if (hoveredTile == null || !Input.GetMouseButtonDown(0)) return;
+
+        if (SelectedCard != null){
+            if (battleManager.TryPlayCard(SelectedCard, hoveredTile.gridPos)){
+                ClearSelection();
+            }
+        }
+        else{
+            battleManager.TryMovePlayer(hoveredTile.gridPos);
+        }
+    }
+
+    private void RefreshHighlights(Tile hoveredTile){
+        gridManager.ClearAllColor();
+
+        if (SelectedCard != null){
+            for (int x = 0; x < gridManager.width; x++){
+                for (int y = 0; y < gridManager.height; y++){
+                    Vector2Int pos = new Vector2Int(x, y);
+                    if (battleManager.CanPlayCardOnTile(SelectedCard, pos)){
+                        gridManager.GetTile(pos).SetColor(TileColor.Target);
+                    }
+                }
+            }
+
+            if (hoveredTile != null && battleManager.CanPlayCardOnTile(SelectedCard, hoveredTile.gridPos)){
+                hoveredTile.SetColor(TileColor.Hover);
+            }
+        }
+        else{
+            foreach (Tile neighbor in gridManager.GetCardNeighbor(battleManager.Player.GridPos)){
+                if (battleManager.CanMoveTo(neighbor.gridPos)){
+                    neighbor.SetColor(TileColor.Move);
+                }
+            }
+
+            if (hoveredTile != null && battleManager.CanMoveTo(hoveredTile.gridPos)){
+                hoveredTile.SetColor(TileColor.Hover);
+            }
+        }
+    }
+}
