@@ -6,22 +6,44 @@ public class Enemy : Entity
     [SerializeField] private int attackDamage = 5;
     [SerializeField] private int attackRange = 1;
 
-    public int AttackDamage => attackDamage;
-    public int AttackRange => attackRange;
+    public bool HasIntent { get; private set; }
+    public Vector2Int IntentTargetPos => GridPos + intentOffset;
+
+    private Vector2Int intentOffset;
+
+    public void PrepareIntent(Entity targetPlayer, GridManager grid){
+        if (IsDead || targetPlayer == null || targetPlayer.IsDead){
+            HasIntent = false;
+            return;
+        }
+
+        if (grid.GetManhattanDistance(GridPos, targetPlayer.GridPos) <= attackRange){
+            HasIntent = true;
+            intentOffset = targetPlayer.GridPos - GridPos;
+        }
+        else{
+            HasIntent = false;
+        }
+    }
 
     public void ExecuteTurn(Entity targetPlayer, GridManager grid){
         if (IsDead || targetPlayer == null || targetPlayer.IsDead) return;
-        int dist = grid.GetManhattanDistance(GridPos, targetPlayer.GridPos);
-        if (dist > attackRange){
+        if (HasIntent){
+            Tile targetTile = grid.GetTile(IntentTargetPos);
+            if (targetTile != null && targetTile.isOccupied && targetTile.occupant == targetPlayer){
+                targetPlayer.TakeDamage(attackDamage);
+            }
+            HasIntent = false;
+        }
+
+        if (grid.GetManhattanDistance(GridPos, targetPlayer.GridPos) > attackRange){
             Tile nextTile = GetClosestNeighborTile(targetPlayer.GridPos, grid);
             if (nextTile != null){
                 PlaceAt(nextTile.gridPos);
             }
         }
 
-        if (grid.GetManhattanDistance(GridPos, targetPlayer.GridPos) <= attackRange){
-            targetPlayer.TakeDamage(attackDamage);
-        }
+        PrepareIntent(targetPlayer, grid);
     }
 
     private Tile GetClosestNeighborTile(Vector2Int targetPos, GridManager grid){

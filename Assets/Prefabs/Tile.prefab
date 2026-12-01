@@ -155,4 +155,5 @@ MonoBehaviour:
   normalColor: {r: 1, g: 1, b: 1, a: 1}
   hoverColor: {r: 0.6110139, g: 1, b: 0.4198113, a: 1}
   moveColor: {r: 0.48584908, g: 0.66386783, b: 1, a: 1}
-  targetColor: {r: 1, g: 0.48584908, b: 0.48584908, a: 1}
+  targetColor: {r: 1, g: 0.9114296, b: 0.48627448, a: 1}
+  telegraph: {r: 1, g: 0.16509432, b: 0.16509432, a: 1}

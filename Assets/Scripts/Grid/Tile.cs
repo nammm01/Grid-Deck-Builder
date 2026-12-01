@@ -4,7 +4,8 @@ public enum TileColor{
     Normal,
     Hover,
     Move,
-    Target
+    Target,
+    Telegraph
 }
 
 public class Tile : MonoBehaviour
@@ -13,6 +14,7 @@ public class Tile : MonoBehaviour
     [SerializeField] private Color hoverColor;
     [SerializeField] private Color moveColor;
     [SerializeField] private Color targetColor;
+    [SerializeField] private Color telegraphColor;
 
     public Vector2Int gridPos { get; private set; }
     public Entity occupant { get; set; }
@@ -45,6 +47,9 @@ public class Tile : MonoBehaviour
                 break;
             case TileColor.Target:
                 spriteRenderer.color = targetColor;
+                break;
+            case TileColor.Telegraph:
+                spriteRenderer.color = telegraphColor;
                 break;
         }
     }

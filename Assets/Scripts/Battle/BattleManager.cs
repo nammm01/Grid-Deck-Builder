@@ -22,6 +22,7 @@ public class BattleManager : MonoBehaviour
 
     public BattleState State { get; private set; }
     public Entity Player => playerEntity;
+    public IReadOnlyList<Enemy> Enemies => enemies;
     public int CurrentEnergy { get; private set; }
     public bool HasFreeMove { get; private set; }
 
@@ -36,6 +37,7 @@ public class BattleManager : MonoBehaviour
 
         foreach (Enemy enemy in enemies){
             enemy.OnEntityDied += HandleEntityDied;
+            enemy.PrepareIntent(playerEntity, gridManager);
         }
 
         StartPlayerTurn();

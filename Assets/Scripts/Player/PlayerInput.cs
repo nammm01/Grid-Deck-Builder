@@ -18,6 +18,7 @@ public class PlayerInput : MonoBehaviour
     private void Update(){
         if (battleManager.State != BattleState.PlayerTurn){
             gridManager.ClearAllColor();
+            HighlightTelegraphs();
             return;
         }
 
@@ -76,6 +77,7 @@ public class PlayerInput : MonoBehaviour
 
     private void RefreshHighlights(Tile hoveredTile){
         gridManager.ClearAllColor();
+        HighlightTelegraphs();
 
         if (SelectedCard != null){
             for (int x = 0; x < gridManager.width; x++){
@@ -100,6 +102,17 @@ public class PlayerInput : MonoBehaviour
 
             if (hoveredTile != null && battleManager.CanMoveTo(hoveredTile.gridPos)){
                 hoveredTile.SetColor(TileColor.Hover);
+            }
+        }
+    }
+
+    private void HighlightTelegraphs(){
+        foreach (Enemy enemy in battleManager.Enemies){
+            if (enemy == null || enemy.IsDead || !enemy.HasIntent) continue;
+
+            Tile targetTile = gridManager.GetTile(enemy.IntentTargetPos);
+            if (targetTile != null){
+                targetTile.SetColor(TileColor.Telegraph);
             }
         }
     }
