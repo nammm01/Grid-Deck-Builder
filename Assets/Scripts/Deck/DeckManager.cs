@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -9,7 +10,9 @@ public class DeckManager : MonoBehaviour
     public List<CardInstance> Hand { get; private set; } = new List<CardInstance>();
     public List<CardInstance> DiscardPile { get; private set; } = new List<CardInstance>();
 
-    private void Start(){
+    public event Action OnHandChanged;
+
+    private void Awake(){
         if (DrawPile.Count == 0 && Hand.Count == 0 && starterDeck.Count > 0){
             List<CardInstance> testInstances = new List<CardInstance>();
             foreach (CardData data in starterDeck){
@@ -29,6 +32,7 @@ public class DeckManager : MonoBehaviour
         }
 
         Shuffle(DrawPile);
+        OnHandChanged?.Invoke();
     }
 
     public void DrawCards(int count){
@@ -46,11 +50,14 @@ public class DeckManager : MonoBehaviour
             DrawPile.RemoveAt(topIndex);
             Hand.Add(drawn);
         }
+
+        OnHandChanged?.Invoke();
     }
 
     public void DiscardCard(CardInstance card){
         if (Hand.Remove(card)){
             DiscardPile.Add(card);
+            OnHandChanged?.Invoke();
         }
     }
 
@@ -58,6 +65,7 @@ public class DeckManager : MonoBehaviour
         if (Hand.Count == 0) return;
         DiscardPile.AddRange(Hand);
         Hand.Clear();
+        OnHandChanged?.Invoke();
     }
 
     private void Shuffle(List<CardInstance> list){

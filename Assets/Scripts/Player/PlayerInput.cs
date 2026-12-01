@@ -1,13 +1,15 @@
+using System;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class PlayerInput : MonoBehaviour
 {
     [SerializeField] private Camera mainCamera;
     [SerializeField] private GridManager gridManager;
     [SerializeField] private BattleManager battleManager;
-    [SerializeField] private DeckManager deckManager;
 
     public CardInstance SelectedCard { get; private set; }
+    public event Action<CardInstance> OnSelectedCardChanged;
 
     private void Awake(){
         if (mainCamera == null){
@@ -22,7 +24,7 @@ public class PlayerInput : MonoBehaviour
             return;
         }
 
-        HandleDebugHotkeys();
+        HandleHotkeys();
         HandleGridHoverAndClick();
     }
 
@@ -30,26 +32,20 @@ public class PlayerInput : MonoBehaviour
         if (battleManager.State != BattleState.PlayerTurn) return;
 
         SelectedCard = (SelectedCard == card) ? null : card;
+        OnSelectedCardChanged?.Invoke(SelectedCard);
     }
 
     public void ClearSelection(){
         if (SelectedCard == null) return;
 
         SelectedCard = null;
+        OnSelectedCardChanged?.Invoke(null);
     }
 
-    private void HandleDebugHotkeys(){
-        for (int i = 0; i < 5; i++){
-            if (Input.GetKeyDown(KeyCode.Alpha1 + i) && i < deckManager.Hand.Count){
-                SelectCard(deckManager.Hand[i]);
-                Debug.Log($"Selected: {SelectedCard?.Title ?? "None"} (Cost: {SelectedCard?.Cost})");
-            }
-        }
-
+    private void HandleHotkeys(){
         if (Input.GetMouseButtonDown(1) || Input.GetKeyDown(KeyCode.Escape)){
             ClearSelection();
         }
-
         if (Input.GetKeyDown(KeyCode.Space)){
             ClearSelection();
             battleManager.EndPlayerTurn();
@@ -57,6 +53,11 @@ public class PlayerInput : MonoBehaviour
     }
 
     private void HandleGridHoverAndClick(){
+        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()){
+            RefreshHighlights(null);
+            return;
+        }
+
         Vector2 mouseWorldPos = mainCamera.ScreenToWorldPoint(Input.mousePosition);
         RaycastHit2D hit = Physics2D.Raycast(mouseWorldPos, Vector2.zero);
         Tile hoveredTile = hit.collider != null ? hit.collider.GetComponent<Tile>() : null;

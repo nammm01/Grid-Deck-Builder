@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -24,7 +25,8 @@ public class BattleManager : MonoBehaviour
     public Entity Player => playerEntity;
     public IReadOnlyList<Enemy> Enemies => enemies;
     public int CurrentEnergy { get; private set; }
-    public bool HasFreeMove { get; private set; }
+
+    public event Action OnEnergyChanged;
 
     private void Start(){
         if (playerEntity != null && enemies.Count > 0){
@@ -49,14 +51,14 @@ public class BattleManager : MonoBehaviour
         State = BattleState.PlayerTurn;
         playerEntity.ResetShield();
         CurrentEnergy = maxEnergy;
-        HasFreeMove = true;
 
         deckManager.DrawCards(cardsDrawnPerTurn);
+        OnEnergyChanged?.Invoke();
     }
 
     public bool CanMoveTo(Vector2Int targetPos){
         if (State != BattleState.PlayerTurn) return false;
-        if (!HasFreeMove && CurrentEnergy < 1) return false;
+        if (CurrentEnergy < 1) return false;
         if (gridManager.GetManhattanDistance(playerEntity.GridPos, targetPos) != 1) return false;
 
         Tile tile = gridManager.GetTile(targetPos);
@@ -66,13 +68,9 @@ public class BattleManager : MonoBehaviour
     public bool TryMovePlayer(Vector2Int targetPos){
         if (!CanMoveTo(targetPos)) return false;
 
-        if (HasFreeMove){
-            HasFreeMove = false;
-        }
-        else{
-            CurrentEnergy--;
-        }
+        CurrentEnergy--;
         playerEntity.PlaceAt(targetPos);
+        OnEnergyChanged?.Invoke();
         return true;
     }
 
@@ -98,6 +96,7 @@ public class BattleManager : MonoBehaviour
 
         ResolveCardEffect(card, targetPos);
         deckManager.DiscardCard(card);
+        OnEnergyChanged?.Invoke();
         return true;
     }
 
