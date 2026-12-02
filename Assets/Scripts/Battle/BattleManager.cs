@@ -24,9 +24,11 @@ public class BattleManager : MonoBehaviour
     public BattleState State { get; private set; }
     public Entity Player => playerEntity;
     public IReadOnlyList<Enemy> Enemies => enemies;
+    public int MaxEnergy => maxEnergy;
     public int CurrentEnergy { get; private set; }
 
     public event Action OnEnergyChanged;
+    public event Action OnBattleStateChanged;
 
     private void Start(){
         if (playerEntity != null && enemies.Count > 0){
@@ -49,6 +51,7 @@ public class BattleManager : MonoBehaviour
         if (State == BattleState.Victory || State == BattleState.Defeat) return;
 
         State = BattleState.PlayerTurn;
+        OnBattleStateChanged.Invoke();
         playerEntity.ResetShield();
         CurrentEnergy = maxEnergy;
 
@@ -139,7 +142,7 @@ public class BattleManager : MonoBehaviour
 
     private IEnumerator EnemyTurnRoutine(){
         State = BattleState.EnemyTurn;
-
+        OnBattleStateChanged.Invoke();
         yield return new WaitForSeconds(0.3f);
 
         for (int i = enemies.Count - 1; i >= 0; i--){
@@ -161,6 +164,7 @@ public class BattleManager : MonoBehaviour
         deadUnit.gameObject.SetActive(false);
         if (deadUnit == playerEntity){
             State = BattleState.Defeat;
+            OnBattleStateChanged.Invoke();
             return;
         }
 
@@ -168,6 +172,7 @@ public class BattleManager : MonoBehaviour
             enemies.Remove(enemy);
             if (enemies.Count == 0){
                 State = BattleState.Victory;
+                OnBattleStateChanged.Invoke();
             }
         }
     }

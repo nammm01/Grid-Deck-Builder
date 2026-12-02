@@ -46,10 +46,6 @@ public class PlayerInput : MonoBehaviour
         if (Input.GetMouseButtonDown(1) || Input.GetKeyDown(KeyCode.Escape)){
             ClearSelection();
         }
-        if (Input.GetKeyDown(KeyCode.Space)){
-            ClearSelection();
-            battleManager.EndPlayerTurn();
-        }
     }
 
     private void HandleGridHoverAndClick(){
