@@ -4,6 +4,7 @@ using UnityEngine.UI;
 
 public class BattleUI : MonoBehaviour
 {
+    [SerializeField] private RunManager runManager;
     [SerializeField] private BattleManager battleManager;
     [SerializeField] private DeckManager deckManager;
     [SerializeField] private PlayerInput playerInput;
@@ -16,9 +17,11 @@ public class BattleUI : MonoBehaviour
 
     [SerializeField] private GameObject resultPanel;
     [SerializeField] private TMP_Text resultText;
+    [SerializeField] private Button continueButton;
 
     private void Awake(){
         endTurnButton.onClick.AddListener(HandleEndTurnClicked);
+        continueButton.onClick.AddListener(HandleContinueClicked);
     }
 
     private void OnEnable(){
@@ -44,17 +47,28 @@ public class BattleUI : MonoBehaviour
         battleManager.EndPlayerTurn();
     }
 
+    private void HandleContinueClicked(){
+        resultPanel.SetActive(false);
+        bool isVictory = battleManager.State == BattleState.Victory;
+        runManager.HandleBattleFinished(isVictory, battleManager.Player.CurrentHP);
+    }
+
     private void UpdateEnergy(){
-        energyText.text = $"{battleManager.CurrentEnergy}/{battleManager.MaxEnergy}";
+        energyText.text = $"Energy: {battleManager.CurrentEnergy}/{battleManager.MaxEnergy}";
     }
 
     private void UpdateDeckCounts(){
-        drawPileText.text = $"{deckManager.DrawPile.Count}";
-        discardPileText.text = $"{deckManager.DiscardPile.Count}";
+        drawPileText.text = $"Draw: {deckManager.DrawPile.Count}";
+        discardPileText.text = $"Discard: {deckManager.DiscardPile.Count}";
     }
 
     private void UpdateBattleState(){
         switch (battleManager.State){
+            case BattleState.Inactive:
+                turnStateText.text = "";
+                endTurnButton.interactable = false;
+                resultPanel.SetActive(false);
+                break;
             case BattleState.PlayerTurn:
                 turnStateText.text = "PLAYER TURN";
                 endTurnButton.interactable = true;

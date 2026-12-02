@@ -5,6 +5,7 @@ using UnityEngine;
 
 public enum BattleState
 {
+    Inactive,
     PlayerTurn,
     EnemyTurn,
     Victory,
@@ -30,20 +31,31 @@ public class BattleManager : MonoBehaviour
     public event Action OnEnergyChanged;
     public event Action OnBattleStateChanged;
 
-    private void Start(){
-        if (playerEntity != null && enemies.Count > 0){
-            StartBattle();
-        }
-    }
+    public void StartStage(StageData stage, int playerHP, List<CardInstance> masterDeck){
+        gridManager.ClearAllColor();
 
-    public void StartBattle(){
+        for (int i = enemies.Count - 1; i >= 0; i--){
+            if (enemies[i] != null){
+                Destroy(enemies[i].gameObject);
+            }
+        }
+        enemies.Clear();
+
+        playerEntity.OnEntityDied -= HandleEntityDied;
+        playerEntity.gameObject.SetActive(true);
+        playerEntity.Initialize(gridManager, stage.playerSpawnPos, playerHP);
         playerEntity.OnEntityDied += HandleEntityDied;
 
-        foreach (Enemy enemy in enemies){
-            enemy.OnEntityDied += HandleEntityDied;
+        foreach (EnemySpawnData entry in stage.enemies){
+            Enemy enemy = Instantiate(entry.enemyPrefab);
+            enemy.Initialize(gridManager, entry.spawnPos, enemy.MaxHP);
             enemy.PrepareIntent(playerEntity, gridManager);
+            enemy.OnEntityDied += HandleEntityDied;
+            enemies.Add(enemy);
         }
 
+        deckManager.InitializeDeck(masterDeck);
+        State = BattleState.PlayerTurn;
         StartPlayerTurn();
     }
 
@@ -51,7 +63,8 @@ public class BattleManager : MonoBehaviour
         if (State == BattleState.Victory || State == BattleState.Defeat) return;
 
         State = BattleState.PlayerTurn;
-        OnBattleStateChanged.Invoke();
+        OnBattleStateChanged?.Invoke();
+
         playerEntity.ResetShield();
         CurrentEnergy = maxEnergy;
 
@@ -142,7 +155,8 @@ public class BattleManager : MonoBehaviour
 
     private IEnumerator EnemyTurnRoutine(){
         State = BattleState.EnemyTurn;
-        OnBattleStateChanged.Invoke();
+        OnBattleStateChanged?.Invoke();
+
         yield return new WaitForSeconds(0.3f);
 
         for (int i = enemies.Count - 1; i >= 0; i--){
@@ -164,7 +178,7 @@ public class BattleManager : MonoBehaviour
         deadUnit.gameObject.SetActive(false);
         if (deadUnit == playerEntity){
             State = BattleState.Defeat;
-            OnBattleStateChanged.Invoke();
+            OnBattleStateChanged?.Invoke();
             return;
         }
 
@@ -172,7 +186,7 @@ public class BattleManager : MonoBehaviour
             enemies.Remove(enemy);
             if (enemies.Count == 0){
                 State = BattleState.Victory;
-                OnBattleStateChanged.Invoke();
+                OnBattleStateChanged?.Invoke();
             }
         }
     }
