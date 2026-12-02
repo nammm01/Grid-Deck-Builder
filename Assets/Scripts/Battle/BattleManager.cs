@@ -30,6 +30,8 @@ public class BattleManager : MonoBehaviour
 
     public event Action OnEnergyChanged;
     public event Action OnBattleStateChanged;
+    public event Action OnTurnStarted;
+    public event Action OnCardPlayed;
 
     public void StartStage(StageData stage, int playerHP, List<CardInstance> masterDeck){
         gridManager.ClearAllColor();
@@ -64,6 +66,7 @@ public class BattleManager : MonoBehaviour
 
         State = BattleState.PlayerTurn;
         OnBattleStateChanged?.Invoke();
+        OnTurnStarted?.Invoke();
 
         playerEntity.ResetShield();
         CurrentEnergy = maxEnergy;
@@ -113,6 +116,7 @@ public class BattleManager : MonoBehaviour
         ResolveCardEffect(card, targetPos);
         deckManager.DiscardCard(card);
         OnEnergyChanged?.Invoke();
+        OnCardPlayed?.Invoke();
         return true;
     }
 
