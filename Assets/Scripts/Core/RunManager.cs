@@ -4,14 +4,13 @@ using UnityEngine.SceneManagement;
 
 public class RunManager : MonoBehaviour
 {
-    [Header("Run Config")]
     [SerializeField] private List<CardData> starterDeck = new List<CardData>();
     [SerializeField] private List<StageData> stages = new List<StageData>();
 
-    [Header("Scene References")]
     [SerializeField] private Entity playerEntity;
     [SerializeField] private BattleManager battleManager;
-    [SerializeField] private LevelUI mapUI;
+    [SerializeField] private LevelUI levelUI;
+    [SerializeField] private LootUI lootUI;
 
     public List<CardInstance> MasterDeck { get; private set; } = new List<CardInstance>();
     public int CurrentPlayerHP { get; private set; }
@@ -29,7 +28,7 @@ public class RunManager : MonoBehaviour
     }
 
     private void Start(){
-        mapUI.ShowMap();
+        levelUI.ShowMap();
     }
 
     public void StartCurrentStage(){
@@ -48,10 +47,18 @@ public class RunManager : MonoBehaviour
         CurrentStageIndex++;
 
         if (CurrentStageIndex < stages.Count){
-            mapUI.ShowMap();
+            lootUI.ShowLoot();
         }
         else{
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
+    }
+
+    public void AddCardToDeck(CardInstance newCard){
+        MasterDeck.Add(newCard);
+    }
+
+    public void ProceedToMap(){
+        levelUI.ShowMap();
     }
 }
