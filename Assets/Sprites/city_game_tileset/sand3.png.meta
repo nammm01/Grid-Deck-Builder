@@ -1,0 +1,1209 @@
+fileFormatVersion: 2
+guid: 6a41c7cef71a9a64f9d5525164943fde
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3367211249405666853
+    second: sand3_0
+  - first:
+      213: 5939182508759316133
+    second: sand3_1
+  - first:
+      213: 715140543103335475
+    second: sand3_2
+  - first:
+      213: 2187540701389217973
+    second: sand3_3
+  - first:
+      213: -1877780756372947803
+    second: sand3_4
+  - first:
+      213: 5652304842773964915
+    second: sand3_5
+  - first:
+      213: -1063365783722385095
+    second: sand3_6
+  - first:
+      213: 3993686584944626007
+    second: sand3_7
+  - first:
+      213: -8643964190525010301
+    second: sand3_8
+  - first:
+      213: 7777102692576668881
+    second: sand3_9
+  - first:
+      213: -5815184276023098809
+    second: sand3_10
+  - first:
+      213: 1043282904862794823
+    second: sand3_11
+  - first:
+      213: 6770917522739702962
+    second: sand3_12
+  - first:
+      213: 8451632984058139794
+    second: sand3_13
+  - first:
+      213: 8408880711565890540
+    second: sand3_14
+  - first:
+      213: -200718112391881889
+    second: sand3_15
+  - first:
+      213: 3305377477040156774
+    second: sand3_16
+  - first:
+      213: -945335378152472758
+    second: sand3_17
+  - first:
+      213: -7436430681725534268
+    second: sand3_18
+  - first:
+      213: -3692864538808584881
+    second: sand3_19
+  - first:
+      213: -630051931128782817
+    second: sand3_20
+  - first:
+      213: -2955420117374431222
+    second: sand3_21
+  - first:
+      213: -1595796629005270254
+    second: sand3_22
+  - first:
+      213: -5258172610899975007
+    second: sand3_23
+  - first:
+      213: 302983263198736122
+    second: sand3_24
+  - first:
+      213: 2377351148203285986
+    second: sand3_25
+  - first:
+      213: 3253652184904161917
+    second: sand3_26
+  - first:
+      213: 2825078369365700024
+    second: sand3_27
+  - first:
+      213: 4624607761503009352
+    second: sand3_28
+  - first:
+      213: -5983823885296628371
+    second: sand3_29
+  - first:
+      213: 8596379467714822463
+    second: sand3_30
+  - first:
+      213: -850882532352055949
+    second: sand3_31
+  - first:
+      213: -7268098567671824491
+    second: sand3_32
+  - first:
+      213: -2099014995518672706
+    second: sand3_33
+  - first:
+      213: -7070886147943181783
+    second: sand3_34
+  - first:
+      213: 7931815069335877588
+    second: sand3_35
+  - first:
+      213: -7296933617480040998
+    second: sand3_36
+  - first:
+      213: -5285767288618566243
+    second: sand3_37
+  - first:
+      213: 5265986640343098278
+    second: sand3_38
+  - first:
+      213: 1609768440670461002
+    second: sand3_39
+  - first:
+      213: 3739138576586857107
+    second: sand3_40
+  - first:
+      213: -4636337031214723340
+    second: sand3_41
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 160
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: sand3_0
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 152
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52626848accbabe20800000000000000
+      internalID: 3367211249405666853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sand3_1
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 147
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a6ffca46073c6250800000000000000
+      internalID: 5939182508759316133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sand3_2
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 140
+        width: 22
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33c7724f880bce900800000000000000
+      internalID: 715140543103335475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sand3_3
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 131
+        width: 19
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b063068da4bb5e10800000000000000
+      internalID: 2187540701389217973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sand3_4
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 143
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ac735ad958c0f5e0800000000000000
+      internalID: -1877780756372947803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sand3_5
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 140
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37823cbae45017e40800000000000000
+      internalID: 5652304842773964915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sand3_6
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 135
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9312ce2247a2e31f0800000000000000
+      internalID: -1063365783722385095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sand3_7
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 109
+        width: 38
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7590edf1acc6c6730800000000000000
+      internalID: 3993686584944626007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sand3_8
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 133
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38e4f8ccd587a0880800000000000000
+      internalID: -8643964190525010301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sand3_9
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 133
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dc24cca1b1ddeb60800000000000000
+      internalID: 7777102692576668881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sand3_10
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 118
+        width: 14
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 742c43c06b05c4fa0800000000000000
+      internalID: -5815184276023098809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sand3_11
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 131
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 744a590464c7a7e00800000000000000
+      internalID: 1043282904862794823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sand3_12
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 123
+        width: 24
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bc2e52fc9127fd50800000000000000
+      internalID: 6770917522739702962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sand3_13
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 70
+        width: 30
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29492ca9b6b3a4570800000000000000
+      internalID: 8451632984058139794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sand3_14
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 108
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce3d48b747852b470800000000000000
+      internalID: 8408880711565890540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sand3_15
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 125
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5b15e2b0f7e63df0800000000000000
+      internalID: -200718112391881889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sand3_16
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 98
+        width: 21
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6603e8f7d4f0fdd20800000000000000
+      internalID: 3305377477040156774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sand3_17
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 116
+        width: 19
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4fbc9f6b7e71e2f0800000000000000
+      internalID: -945335378152472758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sand3_18
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 123
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cffee2e1bd7cc890800000000000000
+      internalID: -7436430681725534268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sand3_19
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 103
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f457da0844f40ccc0800000000000000
+      internalID: -3692864538808584881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sand3_20
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 107
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1025075b1b9147f0800000000000000
+      internalID: -630051931128782817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sand3_21
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 114
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a009addcf0d3cf6d0800000000000000
+      internalID: -2955420117374431222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sand3_22
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 114
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 213006abb679ad9e0800000000000000
+      internalID: -1595796629005270254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sand3_23
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 103
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a46e9f8ed73707b0800000000000000
+      internalID: -5258172610899975007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sand3_24
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 110
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afe69df2ca9643400800000000000000
+      internalID: 302983263198736122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sand3_25
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 110
+        width: 11
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ed1607064c0ef020800000000000000
+      internalID: 2377351148203285986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sand3_26
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 101
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7ad2ef6c6b472d20800000000000000
+      internalID: 3253652184904161917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sand3_27
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 118
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bdaeac1fc1b43720800000000000000
+      internalID: 2825078369365700024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sand3_28
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 108
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84ab6e1c148ed2040800000000000000
+      internalID: 4624607761503009352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sand3_29
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 115
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6d856641ef25fca0800000000000000
+      internalID: -5983823885296628371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sand3_30
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 111
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f318a9f84997c4770800000000000000
+      internalID: 8596379467714822463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sand3_31
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 84
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 375229158de0134f0800000000000000
+      internalID: -850882532352055949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sand3_32
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 93
+        width: 22
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59f35695cd6822b90800000000000000
+      internalID: -7268098567671824491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sand3_33
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 100
+        width: 15
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb034ed8bfcced2e0800000000000000
+      internalID: -2099014995518672706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sand3_34
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 79
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 922dd98f28a2fdd90800000000000000
+      internalID: -7070886147943181783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sand3_35
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 98
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d7fadfe7c7731e60800000000000000
+      internalID: 7931815069335877588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sand3_36
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 99
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: addfe7429851cba90800000000000000
+      internalID: -7296933617480040998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sand3_37
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 79
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9db28cf7ae25a6b0800000000000000
+      internalID: -5285767288618566243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sand3_38
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 90
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a36a91f2fa841940800000000000000
+      internalID: 5265986640343098278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sand3_39
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 73
+        width: 18
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4c1ccc2edb075610800000000000000
+      internalID: 1609768440670461002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sand3_40
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 84
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39a5b6f79b614e330800000000000000
+      internalID: 3739138576586857107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sand3_41
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 89
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fe0573d80c68afb0800000000000000
+      internalID: -4636337031214723340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      sand3_0: 3367211249405666853
+      sand3_1: 5939182508759316133
+      sand3_10: -5815184276023098809
+      sand3_11: 1043282904862794823
+      sand3_12: 6770917522739702962
+      sand3_13: 8451632984058139794
+      sand3_14: 8408880711565890540
+      sand3_15: -200718112391881889
+      sand3_16: 3305377477040156774
+      sand3_17: -945335378152472758
+      sand3_18: -7436430681725534268
+      sand3_19: -3692864538808584881
+      sand3_2: 715140543103335475
+      sand3_20: -630051931128782817
+      sand3_21: -2955420117374431222
+      sand3_22: -1595796629005270254
+      sand3_23: -5258172610899975007
+      sand3_24: 302983263198736122
+      sand3_25: 2377351148203285986
+      sand3_26: 3253652184904161917
+      sand3_27: 2825078369365700024
+      sand3_28: 4624607761503009352
+      sand3_29: -5983823885296628371
+      sand3_3: 2187540701389217973
+      sand3_30: 8596379467714822463
+      sand3_31: -850882532352055949
+      sand3_32: -7268098567671824491
+      sand3_33: -2099014995518672706
+      sand3_34: -7070886147943181783
+      sand3_35: 7931815069335877588
+      sand3_36: -7296933617480040998
+      sand3_37: -5285767288618566243
+      sand3_38: 5265986640343098278
+      sand3_39: 1609768440670461002
+      sand3_4: -1877780756372947803
+      sand3_40: 3739138576586857107
+      sand3_41: -4636337031214723340
+      sand3_5: 5652304842773964915
+      sand3_6: -1063365783722385095
+      sand3_7: 3993686584944626007
+      sand3_8: -8643964190525010301
+      sand3_9: 7777102692576668881
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

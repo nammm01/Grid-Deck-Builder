@@ -972,7 +972,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &409626745
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1302,7 +1302,7 @@ Camera:
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
-  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
+  m_BackGroundColor: {r: 0, g: 0, b: 0, a: 0}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
@@ -1851,7 +1851,7 @@ MonoBehaviour:
   m_Intensity: 1
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 00000000691b713185dcaeb1
+  m_ApplyToSortingLayers: 00000000691b713185dcaeb10f93119c
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -2006,10 +2006,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 255f19572b9b7de469d6e8a6d77190cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  width: 6
-  height: 6
-  tileWidth: 1.6
-  tileHeight: 0.8
+  tileWidth: 1
+  tileHeight: 0.5
   tilePrefab: {fileID: 2921469158936662639, guid: 6e3b844c1ab70bb46a15404a3a3278bb, type: 3}
 --- !u!4 &835659313
 Transform:
@@ -3623,6 +3621,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 682564163348354495, guid: 0a8fbbf17f92c1440ba9ddbd865735d4, type: 3}
+      propertyPath: entityName
+      value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 682564163348354495, guid: 0a8fbbf17f92c1440ba9ddbd865735d4, type: 3}
       propertyPath: gridManager
       value: 
       objectReference: {fileID: 835659312}
@@ -3631,12 +3633,20 @@ PrefabInstance:
       value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 9164260542292637578, guid: 0a8fbbf17f92c1440ba9ddbd865735d4, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 9164260542292637578, guid: 0a8fbbf17f92c1440ba9ddbd865735d4, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 9164260542292637578, guid: 0a8fbbf17f92c1440ba9ddbd865735d4, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.8
+      value: -6.56
       objectReference: {fileID: 0}
     - target: {fileID: 9164260542292637578, guid: 0a8fbbf17f92c1440ba9ddbd865735d4, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.54999995
+      value: -0.28
       objectReference: {fileID: 0}
     - target: {fileID: 9164260542292637578, guid: 0a8fbbf17f92c1440ba9ddbd865735d4, type: 3}
       propertyPath: m_LocalPosition.z
@@ -4248,7 +4258,7 @@ MonoBehaviour:
   stages:
   - {fileID: 11400000, guid: 221991243a7af674baa9d11c6c276a4f, type: 2}
   - {fileID: 11400000, guid: 4691fae208f5cf64484f4f5f6ac9e34b, type: 2}
-  playerEntity: {fileID: 4842828693707261510, guid: b7b1fd1b2670e814785b0e1a7b4026ba, type: 3}
+  playerEntity: {fileID: 1853214746}
   battleManager: {fileID: 446415875}
   levelUI: {fileID: 409626745}
   lootUI: {fileID: 102946791}

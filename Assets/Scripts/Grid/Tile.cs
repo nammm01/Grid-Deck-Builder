@@ -18,7 +18,8 @@ public class Tile : MonoBehaviour
 
     public Vector2Int gridPos { get; private set; }
     public Entity occupant { get; set; }
-    public bool isOccupied => occupant != null;
+    public bool isObstacle { get; private set; }
+    public bool isOccupied => occupant != null || isObstacle;
 
     private SpriteRenderer spriteRenderer;
 
@@ -30,6 +31,10 @@ public class Tile : MonoBehaviour
         gridPos = grdPos;
         spriteRenderer.sortingOrder = sortingOrder;
         SetColor(TileColor.Normal);
+    }
+
+    public void SetObstacle(bool value){
+        isObstacle = value;
     }
 
     public void SetColor(TileColor state){

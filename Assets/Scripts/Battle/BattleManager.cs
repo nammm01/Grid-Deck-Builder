@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
 public enum BattleState
 {
@@ -33,8 +34,31 @@ public class BattleManager : MonoBehaviour
     public event Action OnTurnStarted;
     public event Action OnCardPlayed;
 
+    private GameObject currentArena;
+    private readonly List<GameObject> spawnedObstacles = new List<GameObject>();
+
     public void StartStage(StageData stage, int playerHP, List<CardInstance> masterDeck){
+        if (currentArena != null){
+            Destroy(currentArena);
+        }
+
+        if (stage.arenaPrefab != null){
+            currentArena = Instantiate(stage.arenaPrefab, Vector3.zero, Quaternion.identity);
+            Tilemap floorTilemap = FindFloorTilemap(currentArena);
+            if (floorTilemap != null){
+                gridManager.BuildGridFromTilemap(floorTilemap);
+            }
+        }
+
         gridManager.ClearAllColor();
+        gridManager.ClearAllObstacles();
+
+        for (int i = spawnedObstacles.Count - 1; i >= 0; i--){
+            if (spawnedObstacles[i] != null){
+                Destroy(spawnedObstacles[i]);
+            }
+        }
+        spawnedObstacles.Clear();
 
         for (int i = enemies.Count - 1; i >= 0; i--){
             if (enemies[i] != null){
@@ -42,6 +66,19 @@ public class BattleManager : MonoBehaviour
             }
         }
         enemies.Clear();
+
+        foreach (ObstacleSpawnData entry in stage.obstacles){
+            Tile tile = gridManager.GetTile(entry.spawnPos);
+            if (tile == null || entry.obstaclePrefab == null) continue;
+
+            tile.SetObstacle(true);
+            GameObject obs = Instantiate(entry.obstaclePrefab, gridManager.GridToWorld(entry.spawnPos), Quaternion.identity);
+            SpriteRenderer sr = obs.GetComponentInChildren<SpriteRenderer>();
+            if (sr != null){
+                sr.sortingOrder = gridManager.GetSortOrder(entry.spawnPos) + 5;
+            }
+            spawnedObstacles.Add(obs);
+        }
 
         playerEntity.OnEntityDied -= HandleEntityDied;
         playerEntity.gameObject.SetActive(true);
@@ -105,7 +142,7 @@ public class BattleManager : MonoBehaviour
         }
 
         int dist = gridManager.GetManhattanDistance(playerEntity.GridPos, targetPos);
-        return dist <= card.Range && tile.isOccupied && tile.occupant.Faction == EntityFaction.Enemy;
+        return dist <= card.Range && tile.occupant != null && tile.occupant.Faction == EntityFaction.Enemy;
     }
 
     public bool TryPlayCard(CardInstance card, Vector2Int targetPos){
@@ -193,5 +230,15 @@ public class BattleManager : MonoBehaviour
                 OnBattleStateChanged?.Invoke();
             }
         }
+    }
+
+    private Tilemap FindFloorTilemap(GameObject arena){
+        Tilemap[] tilemaps = arena.GetComponentsInChildren<Tilemap>();
+        foreach (Tilemap tm in tilemaps){
+            if (tm.name.Contains("Floor")){
+                return tm;
+            }
+        }
+        return tilemaps.Length > 0 ? tilemaps[0] : null;
     }
 }

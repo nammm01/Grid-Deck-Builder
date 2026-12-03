@@ -77,12 +77,9 @@ public class PlayerInput : MonoBehaviour
         HighlightTelegraphs();
 
         if (SelectedCard != null){
-            for (int x = 0; x < gridManager.width; x++){
-                for (int y = 0; y < gridManager.height; y++){
-                    Vector2Int pos = new Vector2Int(x, y);
-                    if (battleManager.CanPlayCardOnTile(SelectedCard, pos)){
-                        gridManager.GetTile(pos).SetColor(TileColor.Target);
-                    }
+            foreach (Tile tile in gridManager.AllTiles){
+                if (battleManager.CanPlayCardOnTile(SelectedCard, tile.gridPos)){
+                    tile.SetColor(TileColor.Target);
                 }
             }
 

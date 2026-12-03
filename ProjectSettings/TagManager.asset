@@ -41,6 +41,9 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Backgroun
+    uniqueID: 2618397455
+    locked: 0
   - name: Ground
     uniqueID: 829496169
     locked: 0

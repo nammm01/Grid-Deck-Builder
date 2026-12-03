@@ -20,7 +20,7 @@ MonoBehaviour:
   range: 2
   value: 4
   secondaryValue: 1
-  descriptionTemplate: Gain {0} damage and {1} push.
+  descriptionTemplate: Deal {0} damage and push {1} push.
   upgradedEnergyCost: 2
   upgradedValue: 6
   upgradedSecondaryValue: 1
