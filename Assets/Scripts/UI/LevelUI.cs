@@ -5,31 +5,29 @@ using UnityEngine.UI;
 public class LevelUI : MonoBehaviour
 {
     [SerializeField] private RunManager runManager;
-    [SerializeField] private GameObject mapPanel;
+    [SerializeField] private GameObject lvlPanel;
     [SerializeField] private Button level1Button;
-    [SerializeField] private TMP_Text level1Text;
     [SerializeField] private Button level2Button;
-    [SerializeField] private TMP_Text level2Text;
+    [SerializeField] private Button level3Button;
 
     private void Awake(){
         level1Button.onClick.AddListener(HandleLevelClicked);
         level2Button.onClick.AddListener(HandleLevelClicked);
+        level3Button.onClick.AddListener(HandleLevelClicked);
     }
 
     public void ShowMap(){
-        mapPanel.SetActive(true);
+        lvlPanel.SetActive(true);
 
         int stageIndex = runManager.CurrentStageIndex;
 
-        level1Text.text = stageIndex == 0 ? runManager.Stages[0].stageName : $"{runManager.Stages[0].stageName} (Cleared)";
         level1Button.interactable = stageIndex == 0;
-
-        level2Text.text = stageIndex == 1 ? runManager.Stages[1].stageName : $"{runManager.Stages[1].stageName} (Locked)";
         level2Button.interactable = stageIndex == 1;
+        level3Button.interactable = stageIndex == 2;
     }
 
     private void HandleLevelClicked(){
-        mapPanel.SetActive(false);
+        lvlPanel.SetActive(false);
         runManager.StartCurrentStage();
     }
 }

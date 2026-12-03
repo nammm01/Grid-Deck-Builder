@@ -28,16 +28,14 @@ public class Enemy : Entity
 
     public void ExecuteTurn(Entity targetPlayer, GridManager grid){
         if (IsDead || targetPlayer == null || targetPlayer.IsDead) return;
-        if (HasIntent){
-            Tile targetTile = grid.GetTile(IntentTargetPos);
-            if (targetTile != null && targetTile.isOccupied && targetTile.occupant == targetPlayer){
-                PlayAttackAnimation(targetPlayer.transform.position);
-                targetPlayer.TakeDamage(attackDamage);
-            }
-            HasIntent = false;
-        }
 
-        if (grid.GetManhattanDistance(GridPos, targetPlayer.GridPos) > attackRange){
+        HasIntent = false;
+
+        if (grid.GetManhattanDistance(GridPos, targetPlayer.GridPos) <= attackRange){
+            PlayAttackAnimation(targetPlayer.transform.position);
+            targetPlayer.TakeDamage(attackDamage);
+        }
+        else{
             Tile nextTile = GetClosestNeighborTile(targetPlayer.GridPos, grid);
             if (nextTile != null){
                 PlaceAt(nextTile.gridPos);

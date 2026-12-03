@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff159c51e93912146bcb37cf5373f42c, type: 3}
+  m_Name: lvl2
+  m_EditorClassIdentifier: 
+  stageName: Intro
+  arenaPrefab: {fileID: 5012022226170174688, guid: 674d6db7afa0bf746b2a380dec55274e, type: 3}
+  playerSpawnPos: {x: -3, y: -5}
+  enemies:
+  - enemyPrefab: {fileID: 5593321343664382282, guid: e0adbc7c59deefb44bd7b534237c3963, type: 3}
+    spawnPos: {x: 2, y: -2}
+  - enemyPrefab: {fileID: 5593321343664382282, guid: e0adbc7c59deefb44bd7b534237c3963, type: 3}
+    spawnPos: {x: 2, y: -6}
+  obstacles: []

@@ -1,0 +1,716 @@
+fileFormatVersion: 2
+guid: 604e5cb1b0a35f140af2aebcb270f0a5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6761849233787716719
+    second: observer_idle_south_0
+  - first:
+      213: 7228656493120654380
+    second: observer_idle_south_1
+  - first:
+      213: -1129559492061070961
+    second: observer_idle_south_2
+  - first:
+      213: 2442616413454945047
+    second: observer_idle_south_3
+  - first:
+      213: -343149126595313893
+    second: observer_idle_north_0
+  - first:
+      213: 7246308509326458714
+    second: observer_idle_north_1
+  - first:
+      213: -7976551103289704490
+    second: observer_idle_north_2
+  - first:
+      213: 4752260300835873961
+    second: observer_idle_north_3
+  - first:
+      213: -6001798518808795866
+    second: observer_blow_south_0
+  - first:
+      213: 630217745707830077
+    second: observer_blow_south_1
+  - first:
+      213: -9144160741263662662
+    second: observer_blow_south_2
+  - first:
+      213: -1194698139146994766
+    second: observer_blow_south_3
+  - first:
+      213: -9126324607044810420
+    second: observer_blow_south_4
+  - first:
+      213: -5918314257908367862
+    second: observer_blow_south_5
+  - first:
+      213: -4899629957054104667
+    second: observer_blow_north_0
+  - first:
+      213: -6319559623236555380
+    second: observer_blow_north_1
+  - first:
+      213: -1015505865658851168
+    second: observer_blow_north_2
+  - first:
+      213: -4109503683565951288
+    second: observer_blow_north_3
+  - first:
+      213: 5146766272186656221
+    second: observer_blow_north_4
+  - first:
+      213: -6881772137737063673
+    second: observer_blow_north_5
+  - first:
+      213: 8350012184400270769
+    second: observer_death_0
+  - first:
+      213: 8039135475201932179
+    second: observer_death_1
+  - first:
+      213: -6629183454620463499
+    second: observer_death_2
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.12}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: observer_idle_south_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 656
+        width: 96
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 008ae3afcea541868f88a319025ec672
+      internalID: -6761849233787716719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: observer_idle_south_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 528
+        width: 96
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba21145cd6f648e88ebdf72cc99d3a4d
+      internalID: 7228656493120654380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: observer_idle_south_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 400
+        width: 96
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73eeb565ebd94fd199563f7871a1ff21
+      internalID: -1129559492061070961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: observer_idle_south_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 272
+        width: 96
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 542a02a3bb314bafb11c455c7277be6b
+      internalID: 2442616413454945047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: observer_idle_north_0
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 656
+        width: 96
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f713972a42a0491981a4aa9d3633454b
+      internalID: -343149126595313893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: observer_idle_north_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 528
+        width: 96
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbaeb5b867d243b6bbc3dc1cf007dfd6
+      internalID: 7246308509326458714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: observer_idle_north_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 400
+        width: 96
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95838a61d0644badb1d76701068edce7
+      internalID: -7976551103289704490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: observer_idle_north_3
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 272
+        width: 96
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e025474a9e1b48b894915be142ffab52
+      internalID: 4752260300835873961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: observer_blow_south_0
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 656
+        width: 96
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de4384c2fdb94ed8ac1d05a2f95dbba2
+      internalID: -6001798518808795866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: observer_blow_south_1
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 528
+        width: 96
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11873c7f013e4ce0aa982fde239de8df
+      internalID: 630217745707830077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: observer_blow_south_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 400
+        width: 96
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c43aaa59bee447ec87fafe84f7ffe403
+      internalID: -9144160741263662662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: observer_blow_south_3
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 272
+        width: 96
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8f26866fddd4e0a8073ac9c71c7af4f
+      internalID: -1194698139146994766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: observer_blow_south_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 144
+        width: 96
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcd9cfbfe598455b81bbd59d6f036664
+      internalID: -9126324607044810420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: observer_blow_south_5
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 16
+        width: 96
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9679632329d4510ae21bfd1fd985a89
+      internalID: -5918314257908367862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: observer_blow_north_0
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 656
+        width: 96
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 637133a04318417ea14ba668d68c0826
+      internalID: -4899629957054104667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: observer_blow_north_1
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 528
+        width: 96
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c4cdcabcb8b4641a1be95ea914c0d00
+      internalID: -6319559623236555380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: observer_blow_north_2
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 400
+        width: 96
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92c1f6b499b74d54bbc757f41e16a106
+      internalID: -1015505865658851168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: observer_blow_north_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 272
+        width: 96
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f275e88a0be742e29a4fc15ae78b2fb8
+      internalID: -4109503683565951288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: observer_blow_north_4
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 144
+        width: 96
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ff0cc00fe264d3c9209509c881f8376
+      internalID: 5146766272186656221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: observer_blow_north_5
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 16
+        width: 96
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c8eef8499a649208c6a1a18981ef716
+      internalID: -6881772137737063673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: observer_death_0
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 656
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.45, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 927c1fec082d4a61bb2ca7b7b22fedf9
+      internalID: 8350012184400270769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: observer_death_1
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 528
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.45, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52433bdcc6dc46d8bd3d83f17d69b0b4
+      internalID: 8039135475201932179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: observer_death_2
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 400
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.45, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f92b4ce1eb214a98a3ee91e38cec4a5d
+      internalID: -6629183454620463499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    slices: []
+    nameFileIdTable:
+      observer_blow_north_0: -4899629957054104667
+      observer_blow_north_1: -6319559623236555380
+      observer_blow_north_2: -1015505865658851168
+      observer_blow_north_3: -4109503683565951288
+      observer_blow_north_4: 5146766272186656221
+      observer_blow_north_5: -6881772137737063673
+      observer_blow_south_0: -6001798518808795866
+      observer_blow_south_1: 630217745707830077
+      observer_blow_south_2: -9144160741263662662
+      observer_blow_south_3: -1194698139146994766
+      observer_blow_south_4: -9126324607044810420
+      observer_blow_south_5: -5918314257908367862
+      observer_death_0: 8350012184400270769
+      observer_death_1: 8039135475201932179
+      observer_death_2: -6629183454620463499
+      observer_idle_north_0: -343149126595313893
+      observer_idle_north_1: 7246308509326458714
+      observer_idle_north_2: -7976551103289704490
+      observer_idle_north_3: 4752260300835873961
+      observer_idle_south_0: -6761849233787716719
+      observer_idle_south_1: 7228656493120654380
+      observer_idle_south_2: -1129559492061070961
+      observer_idle_south_3: 2442616413454945047
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
