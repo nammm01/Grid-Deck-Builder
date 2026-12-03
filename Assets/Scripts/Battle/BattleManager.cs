@@ -162,6 +162,7 @@ public class BattleManager : MonoBehaviour
 
         switch (card.EffectType){
             case CardEffectType.Strike:
+                playerEntity.PlayAttackAnimation(targetUnit.transform.position);
                 targetUnit.TakeDamage(card.Value);
                 break;
 
@@ -170,6 +171,7 @@ public class BattleManager : MonoBehaviour
                 break;
 
             case CardEffectType.Shove:
+                playerEntity.PlayAttackAnimation(targetUnit.transform.position);
                 targetUnit.TakeDamage(card.Value);
                 if (!targetUnit.IsDead){
                     Vector2Int pushDir = GetCardinalStep(playerEntity.GridPos, targetUnit.GridPos);
@@ -216,7 +218,7 @@ public class BattleManager : MonoBehaviour
     }
 
     private void HandleEntityDied(Entity deadUnit){
-        deadUnit.gameObject.SetActive(false);
+        StartCoroutine(DeactivateAfterDeath(deadUnit));
         if (deadUnit == playerEntity){
             State = BattleState.Defeat;
             OnBattleStateChanged?.Invoke();
@@ -229,6 +231,15 @@ public class BattleManager : MonoBehaviour
                 State = BattleState.Victory;
                 OnBattleStateChanged?.Invoke();
             }
+        }
+    }
+
+    private IEnumerator DeactivateAfterDeath(Entity deadUnit){
+        if (deadUnit.DeathDuration > 0f){
+            yield return new WaitForSeconds(deadUnit.DeathDuration);
+        }
+        if (deadUnit != null && deadUnit.IsDead){
+            deadUnit.gameObject.SetActive(false);
         }
     }
 

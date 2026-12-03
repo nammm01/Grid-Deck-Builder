@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Card_Defense
   m_EditorClassIdentifier: 
   cardName: Defense
-  artwork: {fileID: 0}
+  artwork: {fileID: 21300000, guid: 3b437528efbe46846a93f72e9fe5bfcd, type: 3}
   effectType: 1
   targetType: 0
   energyCost: 1

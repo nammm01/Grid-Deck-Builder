@@ -13,11 +13,13 @@ MonoBehaviour:
   m_Name: lvlboss
   m_EditorClassIdentifier: 
   stageName: Intro
-  playerSpawnPos: {x: 2, y: 1}
+  arenaPrefab: {fileID: 879131387258466521, guid: 1595521cc903bac4dbedecef17c5695b, type: 3}
+  playerSpawnPos: {x: -3, y: -5}
   enemies:
-  - enemyPrefab: {fileID: 4842828693707261510, guid: b7b1fd1b2670e814785b0e1a7b4026ba, type: 3}
-    spawnPos: {x: 4, y: 2}
-  - enemyPrefab: {fileID: 4842828693707261510, guid: b7b1fd1b2670e814785b0e1a7b4026ba, type: 3}
-    spawnPos: {x: 3, y: 0}
-  - enemyPrefab: {fileID: 1326043632281780535, guid: f1ed3bbbe6a461447825decd6b41b697, type: 3}
-    spawnPos: {x: 4, y: 4}
+  - enemyPrefab: {fileID: 5593321343664382282, guid: e0adbc7c59deefb44bd7b534237c3963, type: 3}
+    spawnPos: {x: 2, y: -6}
+  - enemyPrefab: {fileID: 5593321343664382282, guid: e0adbc7c59deefb44bd7b534237c3963, type: 3}
+    spawnPos: {x: 0, y: -4}
+  - enemyPrefab: {fileID: 5508851670773805750, guid: a8c4d141993d3944cb925b373c176577, type: 3}
+    spawnPos: {x: 2, y: -2}
+  obstacles: []

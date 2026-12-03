@@ -16,8 +16,10 @@ MonoBehaviour:
   arenaPrefab: {fileID: 5012022226170174688, guid: 674d6db7afa0bf746b2a380dec55274e, type: 3}
   playerSpawnPos: {x: -3, y: -5}
   enemies:
-  - enemyPrefab: {fileID: 4842828693707261510, guid: b7b1fd1b2670e814785b0e1a7b4026ba, type: 3}
+  - enemyPrefab: {fileID: 5593321343664382282, guid: e0adbc7c59deefb44bd7b534237c3963, type: 3}
     spawnPos: {x: 2, y: -2}
-  - enemyPrefab: {fileID: 4842828693707261510, guid: b7b1fd1b2670e814785b0e1a7b4026ba, type: 3}
+  - enemyPrefab: {fileID: 5593321343664382282, guid: e0adbc7c59deefb44bd7b534237c3963, type: 3}
     spawnPos: {x: 2, y: -6}
+  - enemyPrefab: {fileID: 5508851670773805750, guid: a8c4d141993d3944cb925b373c176577, type: 3}
+    spawnPos: {x: 1, y: -5}
   obstacles: []

@@ -26,15 +26,18 @@ public class Entity : MonoBehaviour
     public int CurrentShield { get; private set; }
     public Vector2Int GridPos { get; private set; }
     public bool IsDead => CurrentHP <= 0;
+    public float DeathDuration => entityAnimator != null ? entityAnimator.DeathDuration : 0f;
 
     public event Action OnStatsChanged;
     public event Action<Entity> OnEntityDied;
 
     private SpriteRenderer spriteRenderer;
+    private EntityAnimator entityAnimator;
     private Vector3 targetWorldPos;
 
     private void Awake(){
         spriteRenderer = GetComponent<SpriteRenderer>();
+        entityAnimator = GetComponent<EntityAnimator>();
         targetWorldPos = transform.position;
     }
 
@@ -45,9 +48,11 @@ public class Entity : MonoBehaviour
     }
 
     private void Update(){
-        if (Vector3.Distance(transform.position, targetWorldPos) > 0.001f){
+        bool isMoving = Vector3.Distance(transform.position, targetWorldPos) > 0.001f;
+        if (isMoving){
             transform.position = Vector3.MoveTowards(transform.position, targetWorldPos, moveSpeed * Time.deltaTime);
         }
+        entityAnimator?.SetMoving(isMoving);
     }
 
     public void Initialize(GridManager grid, Vector2Int spawnPos, int startingHP){
@@ -55,6 +60,7 @@ public class Entity : MonoBehaviour
         CurrentHP = Mathf.Clamp(startingHP, 1, maxHP);
         CurrentShield = 0;
 
+        entityAnimator?.ResetState();
         PlaceAt(spawnPos, instant: true);
         OnStatsChanged?.Invoke();
     }
@@ -72,7 +78,11 @@ public class Entity : MonoBehaviour
 
         GridPos = newPos;
         targetTile.occupant = this;
-        targetWorldPos = gridManager.GridToWorld(newPos) + visualOffset;
+        Vector3 nextWorldPos = gridManager.GridToWorld(newPos) + visualOffset;
+        if (!instant){
+            entityAnimator?.SetDirection(nextWorldPos - transform.position);
+        }
+        targetWorldPos = nextWorldPos;
         if (spriteRenderer != null){
             spriteRenderer.sortingOrder = gridManager.GetSortOrder(newPos) + 5;
         }
@@ -80,6 +90,10 @@ public class Entity : MonoBehaviour
             transform.position = targetWorldPos;
         }
         return true;
+    }
+
+    public void PlayAttackAnimation(Vector3 targetWorldPos){
+        entityAnimator?.PlayBlow(targetWorldPos);
     }
 
     public virtual void TakeDamage(int rawDamage){
@@ -125,6 +139,7 @@ public class Entity : MonoBehaviour
         if (currentTile != null && currentTile.occupant == this){
             currentTile.occupant = null;
         }
+        entityAnimator?.PlayDeath();
         OnEntityDied?.Invoke(this);
     }
 }

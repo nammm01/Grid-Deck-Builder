@@ -54,12 +54,12 @@ public class BattleUI : MonoBehaviour
     }
 
     private void UpdateEnergy(){
-        energyText.text = $"Energy: {battleManager.CurrentEnergy}/{battleManager.MaxEnergy}";
+        energyText.text = $"{battleManager.CurrentEnergy}";
     }
 
     private void UpdateDeckCounts(){
-        drawPileText.text = $"Draw: {deckManager.DrawPile.Count}";
-        discardPileText.text = $"Discard: {deckManager.DiscardPile.Count}";
+        drawPileText.text = $"{deckManager.DrawPile.Count}";
+        discardPileText.text = $"{deckManager.DiscardPile.Count}";
     }
 
     private void UpdateBattleState(){

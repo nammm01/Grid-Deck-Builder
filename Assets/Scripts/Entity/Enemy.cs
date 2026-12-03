@@ -31,6 +31,7 @@ public class Enemy : Entity
         if (HasIntent){
             Tile targetTile = grid.GetTile(IntentTargetPos);
             if (targetTile != null && targetTile.isOccupied && targetTile.occupant == targetPlayer){
+                PlayAttackAnimation(targetPlayer.transform.position);
                 targetPlayer.TakeDamage(attackDamage);
             }
             HasIntent = false;
