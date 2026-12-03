@@ -20,7 +20,7 @@ MonoBehaviour:
   range: 0
   value: 6
   secondaryValue: 0
-  descriptionTemplate: Gain {0} shiled.
+  descriptionTemplate: Gain {0} shield
   upgradedEnergyCost: 1
   upgradedValue: 9
   upgradedSecondaryValue: 0

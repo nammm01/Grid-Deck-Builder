@@ -20,7 +20,7 @@ MonoBehaviour:
   range: 1
   value: 6
   secondaryValue: 0
-  descriptionTemplate: Deal {0} damage.
+  descriptionTemplate: Deal {0} damage
   upgradedEnergyCost: 1
   upgradedValue: 9
   upgradedSecondaryValue: 0

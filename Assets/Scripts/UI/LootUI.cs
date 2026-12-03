@@ -24,8 +24,8 @@ public class LootUI : MonoBehaviour
     private bool isUpgradeMode;
 
     private void Awake(){
-        draftTabButton.onClick.AddListener(() => SwitchMode(false));
-        upgradeTabButton.onClick.AddListener(() => SwitchMode(true));
+        draftTabButton.onClick.AddListener(() => { AudioManager.Instance?.PlayUiClick(); SwitchMode(false); });
+        upgradeTabButton.onClick.AddListener(() => { AudioManager.Instance?.PlayUiClick(); SwitchMode(true); });
         confirmButton.onClick.AddListener(HandleConfirm);
         skipButton.onClick.AddListener(HandleSkip);
     }
@@ -90,6 +90,7 @@ public class LootUI : MonoBehaviour
     }
 
     private void HandleCardClicked(CardInstance card){
+        AudioManager.Instance?.PlayCardSelect();
         selectedCard = (selectedCard == card) ? null : card;
         confirmButton.interactable = selectedCard != null;
         RefreshCards();
@@ -97,6 +98,8 @@ public class LootUI : MonoBehaviour
 
     private void HandleConfirm(){
         if (selectedCard == null) return;
+
+        AudioManager.Instance?.PlayRewardLoot();
 
         if (isUpgradeMode){
             selectedCard.Upgrade();
@@ -110,6 +113,7 @@ public class LootUI : MonoBehaviour
     }
 
     private void HandleSkip(){
+        AudioManager.Instance?.PlayUiClick();
         lootPanel.SetActive(false);
         runManager.ProceedToMap();
     }

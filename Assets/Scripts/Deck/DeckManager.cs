@@ -36,6 +36,9 @@ public class DeckManager : MonoBehaviour
     }
 
     public void DrawCards(int count){
+        int drawnCount = 0;
+        bool shuffled = false;
+
         for (int i = 0; i < count; i++){
             if (DrawPile.Count == 0){
                 if (DiscardPile.Count == 0) break;
@@ -43,12 +46,21 @@ public class DeckManager : MonoBehaviour
                 DrawPile.AddRange(DiscardPile);
                 DiscardPile.Clear();
                 Shuffle(DrawPile);
+                shuffled = true;
             }
 
             int topIndex = DrawPile.Count - 1;
             CardInstance drawn = DrawPile[topIndex];
             DrawPile.RemoveAt(topIndex);
             Hand.Add(drawn);
+            drawnCount++;
+        }
+
+        if (shuffled){
+            AudioManager.Instance?.PlayCardShuffle();
+        }
+        if (drawnCount > 0){
+            AudioManager.Instance?.PlayCardDraw();
         }
 
         OnHandChanged?.Invoke();

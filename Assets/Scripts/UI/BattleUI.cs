@@ -43,11 +43,13 @@ public class BattleUI : MonoBehaviour
     }
 
     private void HandleEndTurnClicked(){
+        AudioManager.Instance?.PlayUiClick();
         playerInput.ClearSelection();
         battleManager.EndPlayerTurn();
     }
 
     private void HandleContinueClicked(){
+        AudioManager.Instance?.PlayUiConfirm();
         resultPanel.SetActive(false);
         bool isVictory = battleManager.State == BattleState.Victory;
         runManager.HandleBattleFinished(isVictory, battleManager.Player.CurrentHP);

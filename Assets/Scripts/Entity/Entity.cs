@@ -81,6 +81,7 @@ public class Entity : MonoBehaviour
         Vector3 nextWorldPos = gridManager.GridToWorld(newPos) + visualOffset;
         if (!instant){
             entityAnimator?.SetDirection(nextWorldPos - transform.position);
+            AudioManager.Instance?.PlayMoveStep();
         }
         targetWorldPos = nextWorldPos;
         if (spriteRenderer != null){
@@ -140,6 +141,7 @@ public class Entity : MonoBehaviour
             currentTile.occupant = null;
         }
         entityAnimator?.PlayDeath();
+        AudioManager.Instance?.PlayEntityDeath();
         OnEntityDied?.Invoke(this);
     }
 }

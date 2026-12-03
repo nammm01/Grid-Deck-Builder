@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ff159c51e93912146bcb37cf5373f42c, type: 3}
   m_Name: lvl2
   m_EditorClassIdentifier: 
-  stageName: Intro
+  stageName: Level 2
   arenaPrefab: {fileID: 5012022226170174688, guid: 674d6db7afa0bf746b2a380dec55274e, type: 3}
   playerSpawnPos: {x: -3, y: -5}
   enemies:

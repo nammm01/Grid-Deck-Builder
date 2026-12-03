@@ -32,6 +32,7 @@ public class PlayerInput : MonoBehaviour
         if (battleManager.State != BattleState.PlayerTurn) return;
 
         SelectedCard = (SelectedCard == card) ? null : card;
+        AudioManager.Instance?.PlayCardSelect();
         OnSelectedCardChanged?.Invoke(SelectedCard);
     }
 

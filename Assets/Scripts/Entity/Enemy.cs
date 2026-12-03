@@ -32,6 +32,7 @@ public class Enemy : Entity
         HasIntent = false;
 
         if (grid.GetManhattanDistance(GridPos, targetPlayer.GridPos) <= attackRange){
+            AudioManager.Instance?.PlayAttackEnemy();
             PlayAttackAnimation(targetPlayer.transform.position);
             targetPlayer.TakeDamage(attackDamage);
         }

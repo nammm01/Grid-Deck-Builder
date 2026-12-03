@@ -30,6 +30,7 @@ public class SummaryUI : MonoBehaviour
     }
 
     private void HandleNewRunClicked(){
+        AudioManager.Instance?.PlayUiConfirm();
         runManager.RestartRun();
     }
 }

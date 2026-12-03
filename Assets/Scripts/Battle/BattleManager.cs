@@ -150,6 +150,7 @@ public class BattleManager : MonoBehaviour
 
         CurrentEnergy -= card.Cost;
 
+        AudioManager.Instance?.PlayCardPlay();
         ResolveCardEffect(card, targetPos);
         deckManager.DiscardCard(card);
         OnEnergyChanged?.Invoke();
@@ -162,15 +163,18 @@ public class BattleManager : MonoBehaviour
 
         switch (card.EffectType){
             case CardEffectType.Strike:
+                AudioManager.Instance?.PlayAttackStrike();
                 playerEntity.PlayAttackAnimation(targetUnit.transform.position);
                 targetUnit.TakeDamage(card.Value);
                 break;
 
             case CardEffectType.Defend:
+                AudioManager.Instance?.PlayShieldDefend();
                 playerEntity.AddShield(card.Value);
                 break;
 
             case CardEffectType.Shove:
+                AudioManager.Instance?.PlayAttackShove();
                 playerEntity.PlayAttackAnimation(targetUnit.transform.position);
                 targetUnit.TakeDamage(card.Value);
                 if (!targetUnit.IsDead){

@@ -27,7 +27,12 @@ public class LevelUI : MonoBehaviour
     }
 
     private void HandleLevelClicked(){
+        AudioManager.Instance?.PlayUiConfirm();
         lvlPanel.SetActive(false);
         runManager.StartCurrentStage();
+    }
+
+    public void QuiApp(){
+        Application.Quit();
     }
 }
